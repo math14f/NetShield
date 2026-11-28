@@ -169,10 +169,17 @@
     </button>
 
     <div class="footer">
-      NetShield v3.9 • Beskytter din læring
-      <br>
-      Udviklet i Thisted
+      <div id="ver-line">NetShield • Beskytter din læring</div>
+      <div>Udviklet i Thisted</div>
+      <div id="school-managed-tag" style="display: none; margin-top: 6px; font-weight: 600; color: #4b5563; text-transform: none; font-size: 12px;"></div>
     </div>
+  </div>
+
+  <div id="dev-log" style="display:none; max-width: 760px; margin: 18px auto 0; padding: 14px 16px; background: #fff; border: 1px solid #d1d5db; border-radius: 10px; font-size: 12.5px; color: #111827; text-align: left;">
+    <b>Testlog</b> <span style="color:#6b7280">(vises kun i en udpakket udgave til test; elever ser det ikke)</span>
+    <pre id="dev-log-text" style="white-space: pre-wrap; word-break: break-all; margin: 8px 0; max-height: 260px; overflow: auto; font-size: 12px;"></pre>
+    <button id="dev-log-copy" type="button" style="padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px; background: #f3f4f6; cursor: pointer;">Kopiér log</button>
+    <span id="dev-log-ok" style="margin-left: 8px; color: #166534;"></span>
   </div>
 
   <script src="blocked.js"></script>
