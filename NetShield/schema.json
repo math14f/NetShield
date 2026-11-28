@@ -1,15 +1,20 @@
 {
   "type": "object",
   "properties": {
+    "schoolName": {
+      "type": "string",
+      "title": "Skolens Navn (Valgfrit)",
+      "description": "Indtast skolens eller kommunens navn (f.eks. 'Rolighedsskolen, Thisted'). Vises kun på blokeringssiden. Der sendes ikke noget til nogen."
+    },
     "remoteBlocklistUrl": {
       "type": "string",
       "title": "URL til Sortliste (Simpel .txt fil)",
-      "description": "Indtast det direkte link ('Raw') til en tekstfil med domæner, der skal blokeres (Prioritet 1). Bruges til daglig vedligeholdelse."
+      "description": "Link til et Google Sheet (delt som 'Alle med linket' eller publiceret på nettet) eller en tekstfil med adresser, der skal blokeres (Prioritet 1). Én hel adresse pr. række i kolonne A, fx spilbyen.dk (uden https:// og www). Ord og stjerner virker ikke her, brug adminBlockedRegex. Op til 1.500 linjer. Et almindeligt delings-/redigeringslink laves automatisk om til CSV. Bruges til daglig vedligeholdelse."
     },
     "remoteAllowlistUrl": {
       "type": "string",
       "title": "URL til Hvidliste (Simpel .txt fil)",
-      "description": "Indtast det direkte link ('Raw') til en tekstfil med domæner, der skal tillades (Prioritet 2). Bruges til at åbne skolesider."
+      "description": "Link til et Google Sheet (delt som 'Alle med linket' eller publiceret på nettet) eller en tekstfil med adresser, der skal tillades (Prioritet 2). Én hel adresse pr. række i kolonne A, fx aula.dk. Op til 1.500 linjer. Et almindeligt delings-/redigeringslink laves automatisk om til CSV. Bruges til at åbne skolesider."
     },
     "adminBlockedRegex": {
       "type": "array",
@@ -26,6 +31,37 @@
       "items": {
         "type": "string"
       }
+    },
+    "allowanceWindows": {
+      "type": "array",
+      "title": "Tidsrum for Afslapning / Pauser (Golden Hours)",
+      "description": "Definer tidsrum (f.eks. 11:30 til 12:00) hvor underholdningsblokeringer deaktiveres. Proxies og NSFW forbliver ALTID blokeret!",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "title": "Start",
+            "description": "Format: HH:MM (f.eks. 11:30)"
+          },
+          "end": {
+            "type": "string",
+            "title": "Slut",
+            "description": "Format: HH:MM (f.eks. 12:00)"
+          }
+        }
+      }
+    },
+    "aiMode": {
+      "type": "string",
+      "title": "Lokal AI-vurdering af sider",
+      "description": "'on' (standard): den lille lokale AI-model må udløse en blokering når den er meget sikker, og hjælper ellers reglerne. 'assist': AI'en er kun et ekstra tegn og blokerer aldrig alene. 'off': AI'en er slået fra (modellen indlæses og bruges ikke). Alt kører lokalt; intet sendes ud.",
+      "enum": [
+        "on",
+        "assist",
+        "off"
+      ],
+      "default": "on"
     }
   }
 }
