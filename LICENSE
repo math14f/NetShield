@@ -1,21 +1,21 @@
-MIT License
+Copyright (c) 2026 Mathias Harald Andersen. All Rights Reserved.
 
-Copyright (c) 2026 Mathias Andersen
+NetShield (version 5.0 og nyere) udgives under denne licens:
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Brug i skoler og kommuner:
+   Udvidelsen må frit installeres, udrulles og bruges via Chrome Web Store
+   og Google Admin af skoler, kommuner og privatpersoner.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Gennemsyn af kildekode:
+   Kildekoden i dette repository er gjort tilgængelig til gennemsyn, så
+   IT-afdelinger og sikkerhedsansvarlige kan verificere privatliv,
+   sikkerhed og lokal afvikling.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Ingen kopiering eller videre brug uden tilladelse:
+   Kildekoden, reglerne og den tilhørende AI-model (ns_model.bin) må ikke
+   kopieres, ændres, videredistribueres eller indbygges i andre projekter
+   eller produkter uden forudgående skriftlig tilladelse fra rettighedshaver.
+
+4. Ældre versioner:
+   Tidligere versioner af NetShield, der allerede er udgivet i git-historikken
+   under MIT-licensen, forbliver omfattet af deres oprindelige licens.
