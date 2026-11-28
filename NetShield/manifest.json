@@ -2,7 +2,7 @@
   "update_url": "https://clients2.google.com/service/update2/crx",
   "manifest_version": 3,
   "name": "NetShield",
-  "version": "3.9.1",
+  "version": "5.1.0",
   "description": "Til Skoler. Blokerer proaktivt proxy, spil og AI lokalt. Med Admin-styrede Pausetider.",
 
 
@@ -28,9 +28,10 @@
    "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content_analyzer.js"],
+      "js": ["scanner_signatures.js", "ns_snapshot.js", "ns_codefetch.js", "content_analyzer.js"],
       "run_at": "document_start",
       "match_about_blank": true,
+      "match_origin_as_fallback": true,
       "all_frames": true
     },
     {
@@ -38,6 +39,7 @@
       "js": ["content_analyzer_main.js"],
       "run_at": "document_start",
       "match_about_blank": true,
+      "match_origin_as_fallback": true,
       "all_frames": true,
       "world": "MAIN"
     }
