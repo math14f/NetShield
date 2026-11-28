@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mathias Harald Andersen - All Rights Reserved
+// NetShield - Proprietær kode (må frit bruges via Chrome Web Store, men ikke kopieres eller genbruges uden tilladelse)
 // Dette er HVIDLISTEN.
 // Domæner og nøgleord på denne liste vil ALDRIG blive blokeret,
 // selvom de indeholder et ord fra sortlisten.
