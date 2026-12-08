@@ -2,24 +2,40 @@
 // NetShield - Proprietær kode (må frit bruges via Chrome Web Store, men ikke kopieres eller genbruges uden tilladelse)
 // Filnavn: blocked.js
 document.addEventListener('DOMContentLoaded', async function() {
-    // Find knappen
+    // Find knapperne
     const backButton = document.getElementById('go-back-btn');
+    const historyBackButton = document.getElementById('history-back-btn');
     
-    // Lyt efter klik
+    // efter klik
     if (backButton) {
         backButton.addEventListener('click', function() {
-            // I stedet for history.back(), sender vi dem til en sikker side
-            window.location.href = "https://www.google.com";
+            // Sender eleven direkte til en sikker startside
+            window.location.replace("https://www.google.com");
+        });
+    }
+    if (historyBackButton) {
+        historyBackButton.addEventListener('click', function() {
+            // background.js
+            try {
+                chrome.runtime.sendMessage({ action: 'goSafeBack' }, function(resp) {
+                    void chrome.runtime.lastError;
+                    if (!resp || !resp.ok) {
+                        window.location.replace("https://www.google.com");
+                    }
+                });
+            } catch (e) {
+                window.location.replace("https://www.google.com");
+            }
         });
     }
 
     try {
         const v = chrome.runtime.getManifest().version;
         const vl = document.getElementById('ver-line');
-        if (vl) vl.textContent = `NetShield v${v} • Beskytter din læring`;
+        if (vl) vl.textContent = `NetShield v${v} · Lokal beskyttelse uden overvågning · Udviklet i Thisted`;
     } catch(e) {}
 
-    // Testlog: kun i en udpakket udgave (ns_dev sættes af background.js); aldrig for elever i Web Store-udgaven
+    // Testlog
     try {
         const box = document.getElementById('dev-log'), pre = document.getElementById('dev-log-text');
         const render = async () => {
